@@ -1,0 +1,29 @@
+name: check
+
+on:
+  schedule:
+    - cron: "17 * * * *" # 每小时一次；避开整点高峰
+  workflow_dispatch: # 手动运行 = 发一条测试推送
+
+permissions:
+  contents: write
+
+concurrency: check
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 check.py ${{ github.event_name == 'workflow_dispatch' && '--test' || '' }}
+        env:
+          WXPUSHER_SPT: ${{ secrets.WXPUSHER_SPT }}
+      - name: 状态有变化时提交
+        run: |
+          git add -A state.json 2>/dev/null || exit 0
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "state: $(cat state.json)"
+          git push
