@@ -2,7 +2,7 @@ name: check
 
 on:
   schedule:
-    - cron: "0 * * * *" # 每小时 0 分（UTC 与北京时间的分钟相同）
+    - cron: "7 * * * *" # 每小时 7 分；避开整点高峰，整点任务容易被延迟或丢弃
   workflow_dispatch: # 手动运行 = 发一条测试推送
 
 permissions:
