@@ -4,7 +4,6 @@ import os
 import re
 import sys
 import urllib.request
-from datetime import datetime, timezone
 
 STATE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "state.json")
 API = "https://shop.pockyt.io/v1/gc/h/8ILXWsvC/products?brand=Apple%20Gift%20Card"
@@ -56,9 +55,8 @@ def main():
     if set(now) - set(old):
         push("Apple 美区礼品卡补货了", f"有货面额: {'、'.join(now)}\n{PAGE}")
     # 推送成功后才写状态，失败时下次会重试。
-    # month 让仓库每月至少有一次提交，避免 GitHub 因 60 天无活动停用定时任务。
     with open(STATE, "w", encoding="utf-8") as f:
-        json.dump({"month": f"{datetime.now(timezone.utc):%Y-%m}", "in_stock": now}, f)
+        json.dump({"in_stock": now}, f)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,11 @@
+[Unit]
+Description=Check Pockyt Apple gift card stock and push via WxPusher
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=pica
+EnvironmentFile=/etc/pockyt-restock.env
+ExecStart=/usr/bin/python3 /opt/pockyt-restock/check.py
+TimeoutStartSec=120

@@ -1,0 +1,9 @@
+[Unit]
+Description=Check Pockyt Apple gift card stock hourly
+
+[Timer]
+OnCalendar=hourly
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target
